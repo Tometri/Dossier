@@ -28,12 +28,18 @@ Curated archive distilled from `ProjectPortfolio`, `A32Termux`, and scattered co
 
 > Full profile lives at **[@Tometri](https://github.com/Tometri)** — this repo is the filing cabinet, that one is the dossier cover.
 
+### ◇ Now
+
+- **CompTIA Linux+ (XK0-006)** — in progress; voucher secured, exam target Mar 12–14, 2027.
+- **Home lab (Kerberos, libvirt/KVM)** — srv1 (Ubuntu Server), desk1 (Ubuntu Desktop), rocky1 (Rocky Linux), arch1 (Arch), kali1 (Kali Linux, Snort3 IDS lab).
+- **Linux+ podcast** — weekly private series, Mondays; System Management block through Nov 30, 2026.
+
 ### ◯ Quick index
 
 | Path | What's inside | For |
 |------|---------------|-----|
 | [`Documents/Certificates/`](Documents/Certificates/) | CompTIA Security+, ISC2 CC, AZ-900, Cato AI — PDFs + domain breakdowns | Verify creds |
-| [`Documents/Resume/Archive/`](Documents/Resume/Archive/) | `Tristen_McDuff_Resume_IT_2026*.docx` — base + enhanced, pre-2001 to present | Hiring |
+| [`Documents/Resume/Archive/`](Documents/Resume/Archive/) | `Tristen_McDuff_Resume_IT_2026*.docx` — base + enhanced, current + archived versions | Hiring |
 | [`Documents/AzureTemplates/`](Documents/AzureTemplates/) | `SecureVM.json` + `AzureFirewalledVNet.zip` — VNet + Firewall + TrustedLaunch VM | Cloud / infra review |
 | [`Documents/Notes/`](Documents/Notes/) | `AD_DS.md`, `CiscoNetworkingBasics.md`, `AWS_*.md`, `CIAT_Sec+`, `assembly.md`, `GitCommands.md` — condensed study notes | Reference |
 | [`CiscoPacketTracer/`](CiscoPacketTracer/) | `.pka` activities — wireless router + simple network + quizzes | Networking labs |
@@ -41,8 +47,7 @@ Curated archive distilled from `ProjectPortfolio`, `A32Termux`, and scattered co
 | [`PowerShell/`](PowerShell/) | `PortEnumeratorPS5.ps1`, `PortEnumeratorPS7.ps1` — port enumeration scripts | Reference |
 | [`ObsidianVault/`](ObsidianVault/) | Cross-device notes, incl. `ComputerForensics/` | Reference |
 | [`ProfileREADMEs/`](ProfileREADMEs/) | Profile README drafts (80s + CyberPunk, V2) | Reference |
-| [`HTML/`](HTML/) | `codedex/` — ~30 hand-built pages | Frontend basics |
-| [`HTML/codedex/`](HTML/codedex/) | `Elements` / `Forms` / `Structure` — ~30 hand-built pages | Frontend basics |
+| [`HTML/`](HTML/) | `codedex/` — ~30 hand-built pages (`Elements` / `Forms` / `Structure`) | Frontend basics |
 
 ### × Featured — start here
 
@@ -73,7 +78,7 @@ cd Dossier
 ls Documents/Certificates/CompTIA/
 ls Documents/Certificates/ISC2_CC/
 
-# deploy Azure template (example)
+# deploy Azure template (example — Azure subscription closed Nov 2026; template kept for reference)
 az deployment group create -g rg-lab --template-file Documents/AzureTemplates/SecureVM.json
 
 # run a Python sample
