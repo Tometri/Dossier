@@ -250,3 +250,299 @@ sudo passwd --status root
 it should show something similar to "root L...".
 
 ## SSH Hardening
+
+The key setup from Nov 26 was backwards: I had generated the key pair on arch1
+itself (`id_ed25519_arch1`), and there was no `~/.ssh/authorized_keys` on the
+server at all, so no key login could work. The fix was to generate a fresh key
+on Kerberos instead, add its public key to arch1, and delete the server-side
+private key.
+
+On Kerberos:
+
+```shell
+ssh-keygen -t ed25519 -C "tometri@kerberos" -f ~/.ssh/arch1_ed25519
+cat ~/.ssh/arch1_ed25519.pub
+```
+
+On arch1, via the virsh console:
+
+```shell
+cat >> ~/.ssh/authorized_keys
+# paste the public key line, then Ctrl+D
+chmod 600 ~/.ssh/authorized_keys
+chmod 700 ~/.ssh
+```
+
+Then from Kerberos, in a second session:
+
+```shell
+ssh -i ~/.ssh/arch1_ed25519 tometri@192.168.122.41
+```
+
+Success is a login with no password prompt. Once that worked I deleted the
+backwards server-side key:
+
+```shell
+rm ~/.ssh/id_ed25519_arch1 ~/.ssh/id_ed25519_arch1.pub
+```
+
+So the only arch1 key lives on Kerberos. HP-Pav and the A16 reach arch1 through
+a Kerberos hop, and `scp` to arch1 needs the key named explicitly or it fails
+with `Permission denied (publickey)`:
+
+```shell
+scp -i ~/.ssh/arch1_ed25519 ~/starship.toml tometri@192.168.122.41:~/.config/starship.toml
+```
+
+For hardening I used a drop-in instead of editing the main config, since the
+main file's `Include` is at the top and drop-ins are read first.
+`/etc/ssh/sshd_config.d/10-hardening.conf`:
+
+```
+PermitRootLogin no
+AllowUsers tometri
+PubkeyAuthentication yes
+MaxAuthTries 3
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+```
+
+I verified it with `sudo sshd -T`, which showed all of it applied. Password SSH
+is off by design, and root is locked.
+
+## Firewall (nftables)
+
+I used nftables over UFW, following the Arch Wiki path. Two things matter here.
+First, Tailscale owns the live `ip`/`ip6` filter, nat and mangle tables, so I
+never use `flush ruleset` — it would wipe Tailscale. The hand-written
+`/etc/nftables.conf` is the source of truth, with `destroy table inet filter`
+as its second line. Second, UDP 41641 has to be allowed in the inet input chain
+or Tailscale's direct WireGuard connections break.
+
+The final live ruleset is `table inet filter`: input policy drop with
+`ct state { established, related } accept`, `iif "lo" accept`,
+`iifname "tailscale0" tcp dport 22 accept`,
+`iifname "tailscale0" meta l4proto { icmp, ipv6-icmp } accept`,
+`ip saddr 192.168.122.0/24 tcp dport 22 accept`, and `udp dport 41641 accept`;
+forward policy drop; output policy accept. Tailscale's tables stay intact.
+
+Getting there took a while: every `nft -f` on a file failed with
+"No such file or directory; did you mean table 'filter' in family ip?" and the
+cause was the `ct state` rule needing the `nft_ct` kernel module, which wasn't
+loaded. `sudo modprobe nft_ct` fixed it, and
+`/etc/modules-load.d/nft_ct.conf` (containing `nft_ct`) makes it load at boot.
+`sudo systemctl enable --now nftables` persists the rules; the service shows
+`Active: inactive (dead)`, which is normal for this oneshot service — it loads
+the rules and exits.
+
+## Exposure audit
+
+```shell
+ss -tlnp
+sudo journalctl -u sshd --since today | grep -i fail
+```
+
+Only sshd and Tailscale were listening, and there were no auth failures.
+`sudo pacman -Syu` upgraded only `shadow-4.20.4.arch1-1`, clean, no reboot
+needed. I took a snapshot, `post-security-1.2`, verified in
+`virsh snapshot-list arch`. That closed 1.2 on Nov 29, 2026.
+
+## XFCE + LightDM
+
+With security done I moved to the desktop. Pre-install check: 25G disk with
+21G free, 3.8Gi RAM with 3.4Gi free, no swap — plenty for XFCE (~500MB idle),
+browsing is the tightest use.
+
+```shell
+sudo pacman -S xfce4 xfce4-goodies lightdm lightdm-gtk-greeter network-manager-applet pavucontrol
+sudo systemctl enable lightdm.service
+```
+
+283 packages, all hooks clean. Then a reboot and the LightDM greeter.
+
+For the graphical console from HP-Pav, Windows virt-viewer does not support
+`qemu+ssh` at all — the Windows libvirt build has no ssh transport, so that
+route can never work. What works is a direct SPICE tunnel. From Kerberos:
+
+```shell
+virsh domdisplay arch
+```
+
+which gives `spice://127.0.0.1:5900`. Then on HP-Pav, in one terminal (left
+running):
+
+```shell
+ssh -L 5900:127.0.0.1:5900 tometri@kerberos -N
+```
+
+and in a second:
+
+```shell
+& 'C:\Program Files\VirtViewer v11.0-256\bin\remote-viewer.exe' spice://127.0.0.1:5900
+```
+
+VirtViewer 11.0-256 installs to the versioned folder
+`C:\Program Files\VirtViewer v11.0-256`, which is why the unversioned path
+guesses failed. The GUI verified working Nov 29, 2026, and I took a snapshot
+after the first clean GUI login.
+
+## zsh + Starship
+
+Bash stays the scripting shell for Linux+. zsh is the interactive daily shell.
+
+```shell
+sudo pacman -S zsh zsh-autosuggestions zsh-syntax-highlighting starship
+chsh -s /bin/zsh
+```
+
+The first fresh terminal ran the zsh-newuser-install wizard; I pressed `0` to
+create a bare `~/.zshrc` and stop it running again. I copied my synthwave
+`starship.toml` from HP-Pav to Kerberos to arch1
+(`~/.config/starship.toml`, 4111 bytes), and added to `~/.zshrc`:
+
+```shell
+eval "$(starship init zsh)"
+source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+```
+
+The synthwave prompt loads on a fresh login, same as srv1/rocky1.
+
+One gotcha: after `chsh`, XFCE Terminal still opened bash, because the desktop
+session had started before the `chsh` and kept `SHELL=/bin/bash` in its
+environment. The virsh console showed zsh all along, since a login reads
+`/etc/passwd` fresh. A full logout/login at LightDM fixed it.
+
+## XFCE Terminal
+
+I copied Departure Mono Nerd Font from HP-Pav
+(`DepartureMonoNerdFont-Regular.otf` and
+`DepartureMonoNerdFontMono-Regular.otf`) to `~/.local/share/fonts/` and ran
+`fc-cache -f`. The config is `~/.config/xfce4/terminal/terminalrc`:
+
+```
+FontName=DepartureMono Nerd Font Mono 11
+ColorForeground=#F5F5F5
+ColorBackground=#0D0221
+ColorPalette=#0D0221;#FF2A6D;#05FFA1;#FFFB96;#B967FF;#FF2FB0;#01CDFE;#F5F5F5;#4E4466;#FF71CE;#05FFA1;#FFFB96;#B967FF;#FF2FB0;#01CDFE;#FFFFFF
+```
+
+The colors come straight from my starship.toml synthwave palette
+(bg `#0D0221`, fg `#F5F5F5`, magenta `#FF2FB0`, pink `#FF71CE`,
+cyan `#01CDFE`, purple `#B967FF`, yellow `#FFFB96`, green `#05FFA1`,
+red `#FF2A6D`); the bright-black slot is a muted purple I picked to fit.
+A running terminal doesn't re-read the file — it takes a fresh window.
+
+## Customization — desktop, login, GRUB, Plymouth
+
+With the terminal done I customized the whole machine in one pass, in this
+order: desktop, login, boot. The direction is synthwave blended with modern
+80s IBM — IBM Plex typography, phosphor amber and green, beige and black
+hardware tones, IBM blue, blocky and pixel motifs, CGA cyan and magenta. It
+ended up leaning more green ASCII and phosphor than beige: the wallpapers
+keep the neon sun and the grid, no PC on screen, instead a Trueno AE86 with
+palm trees and a beach foreground, drawn in ASCII. There are five wallpapers
+in the build folder; the three ASCII ones are the ones in use:
+
+- `ascii-ae86-wallpaper.png` (v3, palms and beach, no mountains) → login screen
+- `ascii-ae86-mountains-wallpaper.png` (v4) → GRUB/boot background
+- `ascii-ae86-hasui-wallpaper.png` (v5, Fuji, pines, pagoda, mist, snow,
+  Hasui Kawase blend) → desktop wallpaper
+
+The pure synthwave version (`synthwave-wallpaper.png`) and the beige IBM PC
+XT version (`synthwave-ibm-wallpaper.png`) are alternates. The three ASCII
+ones live in `~/Pictures/` on arch1.
+
+The themes:
+
+```shell
+sudo pacman -S papirus-icon-theme materia-gtk-theme ttf-ibm-plex
+```
+
+IBM Plex Mono is the UI and mono face; Departure Mono Nerd Font stays in
+the terminal, since Starship needs its glyphs.
+
+Desktop — Materia-dark and Papirus-Dark, Hasui wallpaper:
+
+```shell
+xfconf-query -c xsettings -p /Net/ThemeName -s "Materia-dark"
+xfconf-query -c xsettings -p /Net/IconThemeName -s "Papirus-Dark"
+xfconf-query -c xfwm4 -p /general/theme -s "Materia-dark"
+xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitorVirtual-1/workspace0/last-image -s "/home/tometri/Pictures/ascii-ae86-hasui-wallpaper.png"
+```
+
+The backdrop property is `monitorVirtual-1` on this VM — check with
+`xfconf-query -c xfce4-desktop -l | grep backdrop` if it ever looks wrong.
+
+Login — same theme and icons, v3 wallpaper as the greeter background:
+
+```shell
+sudo cp ~/Pictures/ascii-ae86-wallpaper.png /usr/share/backgrounds/
+```
+
+`/etc/lightdm/lightdm-gtk-greeter.conf`:
+
+```
+[greeter]
+theme-name = Materia-dark
+icon-theme-name = Papirus-Dark
+background = /usr/share/backgrounds/ascii-ae86-wallpaper.png
+```
+
+A logout test (`xfce4-session-logout --logout`) confirmed it.
+
+GRUB — v4 mountains wallpaper as the boot background:
+
+```shell
+sudo cp ~/Pictures/ascii-ae86-mountains-wallpaper.png /usr/share/backgrounds/
+echo 'GRUB_BACKGROUND=/usr/share/backgrounds/ascii-ae86-mountains-wallpaper.png' | sudo tee -a /etc/default/grub
+sudo grub-mkconfig -o /boot/grub/grub.cfg
+```
+
+The output showed `Found background:` and the reboot test passed. The
+os-prober warning is normal — there are no other OSes on this disk.
+
+Plymouth — the boot animation. Install and kernel line first:
+
+```shell
+sudo pacman -S plymouth
+sudo sed -i '/^GRUB_CMDLINE_LINUX_DEFAULT=/ s/"$/ splash"/' /etc/default/grub
+```
+
+One gotcha: this initramfs uses the `systemd` hook, not `udev`, so the
+usual `s/udev/udev plymouth/` edit to the HOOKS line matches nothing and
+the rebuild runs without the plymouth hook. The fix is to add it after
+`systemd`:
+
+```shell
+sudo sed -i '/^HOOKS=/ s/systemd/systemd plymouth/' /etc/mkinitcpio.conf
+grep ^HOOKS /etc/mkinitcpio.conf
+sudo mkinitcpio -P
+```
+
+The build output has to list `[plymouth]` — check for it, don't assume the
+sed worked.
+
+The stock themes didn't fit, so I looked for a better one. The best source
+is adi1090x's plymouth-themes collection on GitHub (80+ themes); the
+Elive Retrowave synthwave theme only ships inside the Elive Retrowave ISO,
+not as a standalone download. I picked `green_blocks` (pack_2) — green
+blocks on a dark background, very phosphor-terminal. Git wasn't installed
+on arch1, so that came first:
+
+```shell
+sudo pacman -S git
+git clone https://github.com/adi1090x/plymouth-themes.git
+cd plymouth-themes
+sudo cp -r pack_2/green_blocks /usr/share/plymouth/themes/
+sudo plymouth-set-default-theme -R green_blocks
+```
+
+The `-R` rebuilds the initramfs with the theme baked in, and no
+grub-mkconfig is needed — `splash` is already in the kernel line. The
+reboot test passed with no errors; the animation goes by fast because the
+VM boots fast.
+
+One gap from the night: I never confirmed a snapshot before the GRUB and
+Plymouth changes, so check `virsh snapshot-list arch` before the next
+boot-layer change. That closed the customization pass on Nov 29, 2026.
