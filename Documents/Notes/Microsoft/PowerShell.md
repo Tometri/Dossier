@@ -67,3 +67,20 @@ Common Verbs:
 ### Cmdlet Nouns
 
 The noun portion of a cmdlet name indicates what kinds of resources or objects the cmdlet affects. All cmdlets operating on the same resource should use the same noun.
+
+## Parameters
+
+Parameters modify the actions that a cmdlet performs. You can specify none, one, or multiple.
+
+### Parameter Format
+
+Parameter name begin with a dash. A space separates the value that you want to pass from the parameter name. If the value that's being passed contains spaces it must be wrapped in quotations. Some params accept multiple values, which must be comma separated with no spaces.
+
+### Optional vs Required Parameters
+
+If a parameter is requires, and a cmdlet is run without a value for the param, PS will prompt you for a value.
+
+### Switches
+
+Switches are parametes that accept a boolean value (true or false). They differ from actual booleans in that the value is only set to true if the switch is included when running the command.
+
