@@ -22,12 +22,13 @@ print(1+2)
 ```
 this outputs "3". For arithmetic operations as these quotations aren't needed.
 
-Operation | Symbol | Example
-Addition | + | 1 + 2 = 3
-Subtaction | - | 3 - 2 = 1
-Multiplication | * | 2 * 2 = 4
-Division | / | 6 / 3 = 2
-Exponent | ** | 3 ** 2 = 9
+Operation|Symbol|Example
+-|-|-
+Addition|+|1 + 2 = 3
+Subtaction|-|3 - 2 = 1
+Multiplication|*|2 * 2 = 4
+Division|/|6 / 3 = 2
+Exponent|**|3 ** 2 = 9
 
 You can control the order of operations in long calculations using parentheses, though python generally follows the PEMDAS rule when deciding order of operations.
 
