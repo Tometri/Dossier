@@ -57,8 +57,11 @@ variable1 = 2+2
 print(variable1)
 ```
 
-You must create a name for a variable and meet the requirements to use it. Those being that they can't use spaces, they can only use letters/numbers/underscores, and can't start with a number. Then the equals sign must be used to assign a value.
-
+You must create a name for a variable and meet the requirements to use it. Those being:
+1. Can't use spaces.
+2. Can only use letters, numbers, or underscores.
+3. Can't start with a number.
+4. An equal (=) sign is used to assign value.
 #### Manipulating Variables
 
 Values may be overridden by reassigning a new value
@@ -89,3 +92,118 @@ Multiple variables may be used. In one program.
 ### Debugging
 
 Common errors are syntax and name errors. NameErrors indicate that a variable being called may include a typo, and a SyntaxError may indicate the inappropriate useage of a function.
+
+## Functions
+
+A function is a block of code which performs a specific task. As noted [[IntroToProgramming#Printing| above]], 'print()' is an example of a function. While the print function is native to python, you can also create your own.
+
+```python
+#Defining a function to add 1 to a variable
+def plus_one(input_var):
+	output_var = input_var + 1
+	return output_var
+```
+
+Functions are composed of a header and a body.
+
+### Header
+
+The function header defines the function name and arguments. A header:
+
+- Begins with 'def', telling python a function is being defined.
+- In the example the function is plus_one.
+- The argument is input_var. The argument names the variable used as input to the function. It must be enclosed in parentheses following the function name. A function may contain no or multiple arguments.
+- After defining the function name and enclosing its arguments, a colon ends the header.
+
+### Body
+
+The body defines the work of the function.
+
+- Code within the body must be indented by four spaces, whether by using tab or the space bar*4.
+- Function bodies run from top to bottom.
+- The argument is taken as input (input_var).
+- A new variable (output_var) is created by the function.
+- The return code returns the value in output_var as the function output.
+
+### Running the Function
+
+To run the function plus_one:
+
+```python
+one_plus_one = plus_one(1)
+#to verify run
+print(one_plus_one)
+```
+
+#### Scope of Variables
+
+Variables defined within a function are scoped locally, they are accessed only within the function. Variables can be defined outside functions, making the scope global and accessible anywhere.
+
+#### Functions with Multiple or No Arguments
+
+To add multiple arguments, simply add more within the parentheses in the header separated by a comma.
+
+```python
+def multi_arg(arg1,arg2,arg3):
+	arg4 = arg1 + arg2 + arg3
+	return arg4
+```
+
+Functions may also hold no arguments or a return statement:
+
+```python
+#define
+def hello():
+	print("Howdy fella!")
+#run
+hello()
+```
+
+## Data Types
+
+Data types determine the type of action that can be performed with them. There are many including, and not limited to:
+
+- Integers
+- Floats
+- Booleans
+- Strings
+- Dictionaries
+- Sets
+- Lists
+- Tuples
+- Etc.
+
+### Integers
+
+Integers are numbers without any fractions. They can be:
+
+- Negative (-1,-2,-3)
+- Zero (0)
+- Positive (1,2,3)
+
+### Floats
+
+Floats are numbers with fractional parts.
+
+- 1.
+- 1.0
+- 1.00
+- 27/7
+
+###  Booleans
+
+Booleans are either:
+
+- True
+- False
+
+### Strings
+
+Strings are a collection of characters contained in quotations, they can be:
+
+- Alphabet letters
+- Punctuation marks
+- Numerical digits
+- Symbols
+- A string can also be empty: ""
+
