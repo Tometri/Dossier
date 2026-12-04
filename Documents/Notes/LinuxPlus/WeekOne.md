@@ -82,3 +82,5 @@ Each device was added to my tailscale mesh successfully. I successfully accessed
 ### Snapshots and Network Diagram
 
 Each device was snapshotted for week1. Clean installs, interVM network+tailscale mesh functions, ip reservations. A network diagram will be created in cisco packet tracer and included in this directory.
+
+Related: [[CiscoNetworkingBasics]], [[Arch]]

@@ -37,3 +37,5 @@ The presentation layer is responsible for formatting and delivering information 
 The application layer is closest to the user, which means that both the OSI application layer and the user interact directly with the software application.
 
 Application layer functions typically include identifying communication partners, determining resource availability, and synchronizing communications.
+
+Related: [[CiscoNetworkingBasics]]

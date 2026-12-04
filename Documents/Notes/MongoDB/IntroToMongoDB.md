@@ -9,7 +9,7 @@ This command will return a list of commonly used commands and a brief descriptio
 
 # What is MongoDB Atlas
 
-MongoDB can be instanced and ran on its own, but with Atlas users get a secure, flexible, and resilient DataBase-as-a-Service (DBaaS).
+MongoDB can be instanced and ran on its own, but with [[MongoDB-BasicsForStudents|Atlas]] users get a secure, flexible, and resilient DataBase-as-a-Service (DBaaS).
 
 With Atlas, MongoDB is managed automatically. As a DBaaS, Atlas automates and enhances processes for db management, including deployment, monitoring, backup + restoration, and archiving.
 

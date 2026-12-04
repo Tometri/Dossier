@@ -30,7 +30,7 @@ Medical Devices-> Pacemakers, insulin pumps, hospital monitors give feedback bas
 
 ## Data Transmission
 
-Computers and networks only communicate with binary digits (bits). A bit can only be stored/transmitted in two possible states: 1 (on) or 0 (off). Binary codes, such as those defined in ASCII (American Standard Code for Information Interchange), use bits to represent and interpret things such as letters or numbers. In ASCII each character is represented with eight bits.
+Computers and networks only communicate with [[assembly|binary]] digits (bits). A bit can only be stored/transmitted in two possible states: 1 (on) or 0 (off). Binary codes, such as those defined in ASCII (American Standard Code for Information Interchange), use bits to represent and interpret things such as letters or numbers. In ASCII each character is represented with eight bits.
 Bytes are groups of eight bits.
 
 Common methods of data transmission are electrical, optical, and wireless signals.
@@ -166,7 +166,7 @@ The SSID is a case-sensitive, alphanumeric string that contains up to 32 charact
 
 We use the SSID to identify a specific wireless network. It is essentially the name of the network. Wireless routers usually broadcast their configured SSIDs by default. The SSID broadcast allows other devices and wireless clients to automatically discover the name of the wireless network. When the SSID broadcast is disabled, you must manually enter the SSID on wireless devices.
 
-Disabling SSID broadcasting can make it more difficult for legitimate clients to find the wireless network. However, simply turning off the SSID broadcast is not sufficient to prevent unauthorized clients from connecting to the wireless network. All wireless networks should use the strongest available encryption to restrict unauthorized access."
+Disabling SSID broadcasting can make it more difficult for legitimate clients to find the wireless network. However, simply turning off the SSID broadcast is not sufficient to prevent unauthorized clients from connecting to the wireless network. All wireless networks should use the strongest available [[Sec+Notes|encryption]] to restrict unauthorized access."
 
 ## Communication Protocols
 
@@ -306,3 +306,5 @@ Ethernet operates at layer 2, the data link layer, of the OSI model.
 - A switch builds a MAC address table of MAC addresses and associated port numbers by examining the source MAC address found in inbound frames. To forward a frame onward, the switch examines the destination MAC address, looks in the MAC address for a port number associated with that destination MAC address, and sends it to the specific port. If the destination MAC address is not in the table, the switch forwards the frame out all ports except the inbound port that originated the frame.
 - To maintain the MAC address table, the switch uses the source MAC address of the incoming ackets and the port that the packets enter. The destination address is used to select the outgoing port.
 - Switched build their MAC address tables based on the source MAC address of incoming frames. Broadcast frames and frames with a destination MAC address that is not in the MAC address table are flooded out all active ports except the one that received the frame. Unicast frames are not always forwarded. Received frames with a destination MAC address that is associated with the switch port on which it is received are not forwarded because the destination exists on the network segment connected to that port.
+
+Related: [[AWS_NetworkingBasics]]

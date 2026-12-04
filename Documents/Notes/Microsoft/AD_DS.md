@@ -217,7 +217,7 @@ You can create new OUs in AD DS by using:
 - Active Directory Administrative Center.
 - Active Directory Users and Computers.
 - Windows Admin Center.
-- Windows PowerShell with the Active Directory PowerShell module.
+- Windows [[PowerShell]] with the Active Directory PowerShell module.
 
 There are two reasons to create an OU:
 
@@ -277,3 +277,5 @@ To use Windows Admin Center, you must first download and install it. You can dow
 RSAT is a collection of tools which enables you to manage Windows Server roles and features remotely.
 
 You can install the consoles available within RSAT on computers running Windows 10 or on server computers that are running the Server with Desktop Experience option of a Windows Server installation. Until the introduction of Windows Admin Center, RSAT consoles were the primary graphical tools for administering the Windows Server operating system.
+
+Related: [[Sec+Notes]]

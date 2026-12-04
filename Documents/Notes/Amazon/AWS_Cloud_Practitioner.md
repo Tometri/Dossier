@@ -40,4 +40,6 @@ Depending on the service used, responsibilities might shift between customers an
 
 AWS Responsibilities:
 
-AWS is responsible for protecting the infrastructure that runs all services offered in AWS cloud, including hardware, software, networking, and facilities that run AWS cloud services.
+AWS is responsible for protecting the infrastructure that runs all services offered in AWS cloud, including hardware, software, [[CiscoNetworkingBasics|networking]], and facilities that run AWS cloud services.
+
+Related: [[GoogleCloudCyberSecurity]]

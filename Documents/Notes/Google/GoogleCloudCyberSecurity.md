@@ -26,7 +26,7 @@ Recovery controls are important to restore access and performance when failures 
 
 ## Identity and Access Management (IAM)
 
-IAM controls who has access to what resources.
+[[Sec+Notes|IAM]] controls who has access to what resources.
 
 ### Principals
 
@@ -121,3 +121,5 @@ The software supply chain has many elements that are crucial to secure. SDS supp
 ## Terraform as an IaC Tool
 
 Infrastructure as code (IaC) is the practice of provisioning and managing infrastructure using reusable
+
+Related: [[AWS_Cloud_Practitioner]]

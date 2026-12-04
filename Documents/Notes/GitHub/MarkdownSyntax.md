@@ -130,3 +130,4 @@ First|Second
 There is much more MD syntax that has not been covered, but guides can be found on GitHub. More precisely, at the time of writing -> https://docs.github.com/en/get-started/writing-on-github 
 
 
+Related: [[GitCommands]]
