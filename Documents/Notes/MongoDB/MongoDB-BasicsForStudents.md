@@ -81,7 +81,7 @@ Each data record can have a unique structure. Permits various data types. Unstru
 
 ### Document
 
-Documents are the smallest unit of data in MongoDB. Typically store object and related metadata. Field-value pairs. Data types: strings, numbers, dates, arrays, objects, and more.
+[[MongoDB-ArchitectureOverview|Documents]] are the smallest unit of data in MongoDB. Typically store object and related metadata. Field-value pairs. Data types: strings, numbers, dates, arrays, objects, and more.
 
 Document model: Similar to JavaScript Object Notation (JSON).
 
@@ -138,5 +138,5 @@ CAP Therorem: There is always tradeoff between Consistency, Availability, and Pa
 
 Self-managed vs Fully-managed: fully-managed systems offer a blend of convenience and customization so you can focus on your priorities.
 
-MongoDB Atlas: DBaaS that works on all major cloud providers and supports a rich, modern set of features.
+[[IntroToMongoDB|MongoDB Atlas]]: DBaaS that works on all major cloud providers and supports a rich, modern set of features.
 

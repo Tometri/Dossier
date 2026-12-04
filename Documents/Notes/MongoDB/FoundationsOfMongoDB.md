@@ -12,7 +12,7 @@ The distributed system architecture ensures consistent service and reliability, 
 
 ## Document Model
 
-MongoDB stores data in JSON (JavaScript Object Notation) like documents.
+MongoDB stores data in JSON (JavaScript Object Notation) like [[MongoDB-ArchitectureOverview|documents]].
 
 JSON is a lightweight data-interchange format that is easy for humans to read and write, and easy for machines to parse and generate.
 

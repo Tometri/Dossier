@@ -1,6 +1,6 @@
 # Assembly
 ## Modern Assembly Applications
-Assembly is a low level programming language used to translate instructions from a higher level language (such as python) directly to binary. 
+Assembly is a low level programming language used to translate instructions from a higher level language (such as [[IntroToProgramming|python]]) directly to binary. 
 Example: Coding in python -> python to assembly -> assembly to binary.
 Assembly has a few specific use cases throughout the industry: embedded systems that have limited memory and hardware capacity, direct hardware testing, software optimization.
 Embedded systems and their micro-controllers are often programmed in assembly because it gives programmers control over hardware functions on a task by task level, ensuring the size and speed of the program maximizes hardware limits.

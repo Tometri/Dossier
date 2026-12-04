@@ -36,7 +36,7 @@ Sharded clusters support scaling through a partitioning process called sharding
 
 ## CAP Theorem
 
-The CAP theorem states that in a distributed system it's impossible to simutaneously guarantee consistency, availability, and partition tolerance.
+The CAP theorem states that in a [[FoundationsOfMongoDB|distributed system]] it's impossible to simutaneously guarantee consistency, availability, and partition tolerance.
 
 Consistency meas that every read should have updated data from the most recent write or give an error, ensuring that all nodes in the system return all the same data at the same time.
 

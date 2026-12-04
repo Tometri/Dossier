@@ -1,6 +1,6 @@
 # PowerShell
 
-Start from cli with pwsh.exe
+Start from [[BasicNavigationCommands|cli]] with pwsh.exe
 
 ## A Scripting Language
 
@@ -84,3 +84,4 @@ If a parameter is requires, and a cmdlet is run without a value for the param, P
 
 Switches are parametes that accept a boolean value (true or false). They differ from actual booleans in that the value is only set to true if the switch is included when running the command.
 
+Related: [[AD_DS]]

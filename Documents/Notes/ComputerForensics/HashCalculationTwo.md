@@ -1,4 +1,4 @@
-	Ten Identical Images with all hashes differing other than two of them. Searching through MD5 hashes.
+	Ten Identical Images with all hashes differing other than two of them. Searching through MD5 [[Sec+Notes|hashes]].
 1-34703f6845b066613adcc96d41bcc322
 2-9606922eba09c05e6d563168389d28af
 3-f7caf188afcc6191fac0e92f447b8a37
@@ -14,3 +14,5 @@
 	2-9606922eba09c05e6d563168389d28af
 	5-9606922eba09c05e6d563168389d28af
 	9-9606922eba09c05e6d563168389d28af
+
+Related: [[Lab 2-1]]

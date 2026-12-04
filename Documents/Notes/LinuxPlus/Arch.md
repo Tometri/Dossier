@@ -527,7 +527,7 @@ The stock themes didn't fit, so I looked for a better one. The best source
 is adi1090x's plymouth-themes collection on GitHub (80+ themes); the
 Elive Retrowave synthwave theme only ships inside the Elive Retrowave ISO,
 not as a standalone download. I picked `green_blocks` (pack_2) — green
-blocks on a dark background, very phosphor-terminal. Git wasn't installed
+blocks on a dark background, very phosphor-terminal. [[GitCommands|Git]] wasn't installed
 on arch1, so that came first:
 
 ```shell
@@ -546,3 +546,5 @@ VM boots fast.
 One gap from the night: I never confirmed a snapshot before the GRUB and
 Plymouth changes, so check `virsh snapshot-list arch` before the next
 boot-layer change. That closed the customization pass on Nov 29, 2026.
+
+Related: [[WeekOne]]

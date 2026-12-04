@@ -17,3 +17,5 @@ git merge <branch-name> == brings changes from one branch to another.
 #pull requests allow you to suggest changes to the repository and create edits from one branch to another.Pull requests are like merges but allow you to merge branches across repositories rather than only in the same repo.
 git log == display a detailed history of the project ['git log --oneline' shows one commit per line but with less detail. 'git log --graph' shows a visual diagram, useful for diverging paths]
 git diff == differences between the working directory and the staging area ['git diff --staged' shows differences between staging area and previous commit. 'git diff HEAD~1' shows differences between current commit and previous commit.]
+
+Related: [[BasicNavigationCommands]]
