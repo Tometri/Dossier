@@ -207,3 +207,115 @@ Strings are a collection of characters contained in quotations, they can be:
 - Symbols
 - A string can also be empty: ""
 
+## Conditions and Conditional Statements
+
+Conditions are statements that are true or false.  The simplest way is comparing two different values:
+
+```python
+print(2>3)
+#This returns False, as two is not greater than 3
+```
+
+### Common Symbols for Conditions
+
+| Symbol | Meaning                  |
+| ------ | ------------------------ |
+| ==     | Equals                   |
+| !=     | Does Not Equal           |
+| <      | Less Than                |
+| <+     | Less Than or Equal To    |
+| >      | Greater Than             |
+| >=     | Greater Than or Equal To |
+>[!WARNING]
+When checking two values == must be used, as = alone sets value.
+
+### Conditional Statements
+
+Conditional statements use conditions to modify how a function runs. A value of a condition is checked, if it is true then a certain block of code is run and the inverse is true for false with a separate block of code.
+
+#### If Statements
+
+```python
+def display(power):
+	message = "off"
+	if power == 1:
+		message = "on"
+	return message
+```
+
+#### If/Else Statements
+
+```python
+def display(power):
+	message = "off"
+	if power == 1:
+		message = "on"
+	else message = "off"
+	return message
+```
+
+#### If/Else/Elif Statements
+
+```python
+def display(power):
+	message = "off"
+	if power == 1:
+		message = "on"
+	elif power = 0:
+		message = "off"
+	else message = "error"
+	return message
+```
+
+## Intro to Lists
+
+Lists are created using square brackets "[ ]" with each item separated by a comma. Each item in a list is a string.
+
+```python
+words = ["apple","dog","glock","chariot","proletariat"]
+```
+
+Lists make it easier to:
+
+- Get an item at a specified position
+- Check number of items
+- add/remove items
+
+### List Functions
+
+#### Length
+
+```python
+print(len(words))
+```
+This prints the number of entries in the list: 5
+
+#### Indexing
+
+Any item in a list can be referred to by its position (indexing). Python indexing is zero based, meaning: The first entry starts at zero, the second at one, and so on.
+
+```python
+print("first_entry:", words[0])
+print("second entry:", words[1])
+```
+
+#### Slicing
+
+A list can be segmented (sliced) to pull only a specific set of entries:
+
+```python
+print("first two entries:",words[:2])
+print("last two entries:",words[-2:])
+```
+
+#### Removing Items
+
+```python
+words.remove("dog")
+```
+#### Adding items
+
+```python
+words.append("wolf")
+```
+
