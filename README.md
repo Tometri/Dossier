@@ -38,7 +38,7 @@ Curated archive distilled from `ProjectPortfolio`, `A32Termux`, and scattered co
 
 | Path | What's inside | For |
 |------|---------------|-----|
-| [`Documents/Certificates/`](Documents/Certificates/) | CompTIA Security+, ISC2 CC, AZ-900, Cato AI — PDFs + domain breakdowns | Verify creds |
+| [`Documents/Certificates/`](Documents/Certificates/) | CompTIA Security+, ISC2 CC, AZ-900, Cato AI, Kaggle, USM — PDFs + domain breakdowns | Verify creds |
 | [`Documents/Resume/Archive/`](Documents/Resume/Archive/) | `Tristen_McDuff_Resume_IT_2026*.docx` — base + enhanced, current + archived versions | Hiring |
 | [`Documents/AzureTemplates/`](Documents/AzureTemplates/) | `SecureVM.json` + `AzureFirewalledVNet.zip` — VNet + Firewall + TrustedLaunch VM | Cloud / infra review |
 | [`Documents/Notes/`](Documents/Notes/) | `AD_DS.md`, `CiscoNetworkingBasics.md`, `AWS_*.md`, `CIAT_Sec+`, `assembly.md`, `GitCommands.md` — condensed study notes | Reference |
@@ -101,6 +101,9 @@ python Python/Codedex/calculator.py
 | SASE Advanced Security / Deployment and Management (Cato) | Oct 29, 2026 | — |
 | SASE Expert Level 1 / Level 2 (Cato) | Oct 29, 2026 | — |
 | Zero Trust Security Essentials (Cato) | Oct 28, 2026 | — |
+| Kaggle Python Coder | Dec 1, 2026 | — |
+| Kaggle Intro to Programming | Dec 4, 2026 | — |
+| USM Online Orientation — completed | Dec 4, 2026 | — |
 | CompTIA Linux+ | In queue — voucher secured | — |
 
 Verify: [credly.com/users/tristen-mcduff](https://credly.com/users/tristen-mcduff) · Full detail in [@Tometri profile](https://github.com/Tometri).
