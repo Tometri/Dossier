@@ -1,4 +1,4 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0A0A0A,35:1a1a2e,70:8B0000,100:0A0A0A&height=160&section=header&text=DOSSIER&fontSize=54&fontColor=FCEE0A&stroke=FFFFFF&strokeWidth=0.5&desc=KERBEROS%20KORP%20ARCHIVE%20%E2%80%A2%20TYPE-2026A%20%E2%80%A2%20EST.%202001%20%E2%80%A2%20GULF%20COAST%20FIELD%20UNIT&descAlignY=62&descSize=11&animation=fadeIn" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0A0A0A,35:1a1a2e,70:8B0000,100:0A0A0A&height=160&section=header&text=DOSSIER&fontSize=54&fontColor=FCEE0A&stroke=FFFFFF&strokeWidth=0.5&desc=EIDOLON%27S%20REVERIE%20ARCHIVE%20%E2%80%A2%20TYPE-2026A%20%E2%80%A2%20EST.%202001%20%E2%80%A2%20GULF%20COAST%20FIELD%20UNIT&descAlignY=62&descSize=11&animation=fadeIn" width="100%" />
 
 <div align="center">
 
@@ -15,7 +15,7 @@
 ```ansi
 ┌─ kerberos@tm-2026a:/dossier ───────────────────────────  15.734kHz ─┐
 │ ◇  ◯  ×  □  △      A R C H I V E   I N D E X   . . .   OK          │
-│ KERBEROS KORP EST. 2001  •  GULF COAST FIELD UNIT  •  REV 2.077   │
+│ EIDOLON'S REVERIE EST. 2001  •  GULF COAST FIELD UNIT  •  REV 2.077│
 └───────────────────────────────────────────────────────────────────┘
 kerberos@tm-2026a:/dossier$ tree -L 2 --dirsfirst
 ```
@@ -112,14 +112,14 @@ Verify: [credly.com/users/tristen-mcduff](https://credly.com/users/tristen-mcduf
 
 - **Resume:** Canonical files are `Documents/Resume/Archive/Tristen_McDuff_Resume_IT_2026*.docx` — enhanced build mirrors the profile.
 - **Certificates:** Original PDFs retained by issuer folder; filenames are issuer-original.
-- **Theme note:** the KERBEROS KORP framing, unit numbers, and serial numbers are a retro theme, not an official affiliation or identifier.
+- **Theme note:** the Eidolon's Reverie framing, unit numbers, and serial numbers are a retro theme, not an official affiliation or identifier.
 - **Naming:** `Dossier` is the curated set. `ProjectPortfolio` and `A32Termux` remain as raw sources — this repo is the signal, not the noise.
 
 <div align="left">
 
 ```ansi
 ┌─────────────────────────────────────────────────────────────────────────┐
-│  KERBEROS KORP  •  PANZER COP DIVISION  •  PROTECT GEAR UNIT  •  ©2001-2026  │
+│  EIDOLON'S REVERIE  •  ©2001-2026                                            │
 │  “Good technicians document. Great ones make the next tech’s job easier.”       │
 └─────────────────────────────────────────────────────────────────────────┘
 kerberos@tm-2026a:/dossier$ █
