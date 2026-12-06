@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Dossier — the curated portfolio record of Tristen McDuff: certificates, labs, code, and notes, distilled into one reference." />
+    <link rel="icon" href="data:," />
+    <title>Dossier — Tristen McDuff</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <!-- ============ HERO ============ -->
+    <header class="hero">
+      <div class="sun" aria-hidden="true"></div>
+      <div class="cloud c1" aria-hidden="true"></div>
+      <div class="cloud c2" aria-hidden="true"></div>
+      <div class="cloud c3" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="kicker pixel">&#9654; FILE OPEN &mdash; ARCHIVE INDEX</p>
+        <h1 class="wordmark">DOSSIER</h1>
+        <p class="role">Tristen McDuff &mdash; the curated portfolio record</p>
+        <p class="positioning">Certificates, labs, code, and notes, distilled from ProjectPortfolio, A32Termux, and scattered coursework into one reference. Built for recruiters, collaborators, and future-me &mdash; find a cert, a lab, or a code sample in under 30 seconds.</p>
+        <div class="index-card">
+          <span class="card-tab pixel">FILE 001 &middot; DOSSIER</span>
+          <dl class="stat-row">
+            <div><dt>Sections indexed</dt><dd>10</dd></div>
+            <div><dt>Certs earned</dt><dd>17</dd></div>
+            <div><dt>Featured projects</dt><dd>3</dd></div>
+          </dl>
+          <p class="card-note">The full profile lives at <a href="https://github.com/Tometri">@Tometri</a> &mdash; this repo is the filing cabinet, that one is the dossier cover.</p>
+        </div>
+      </div>
+      <div class="field" aria-hidden="true"></div>
+    </header>
+
+    <nav class="toc" aria-label="Page sections">
+      <ul>
+        <li><a href="#now">NOW</a></li>
+        <li><a href="#index">INDEX</a></li>
+        <li><a href="#featured">FEATURED</a></li>
+        <li><a href="#credentials">CERTS</a></li>
+        <li><a href="#howto">HOW TO USE</a></li>
+        <li><a href="#notes">NOTES</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <!-- ============ NOW ============ -->
+      <section id="now" class="wrap">
+        <p class="sec-label">01 / NOW</p>
+        <h2>Now</h2>
+        <div class="card">
+          <ul class="facts">
+            <li>
+              <strong>CompTIA Linux+ (XK0-006) &mdash; in progress</strong>
+              <span class="detail">Voucher secured; exam target March 12&ndash;14, 2027.</span>
+            </li>
+            <li>
+              <strong>Home lab &mdash; Kerberos, libvirt/KVM</strong>
+              <span class="detail">srv1 (Ubuntu Server), desk1 (Ubuntu Desktop), rocky1 (Rocky Linux), arch1 (Arch), kali1 (Kali Linux, Snort3 IDS lab).</span>
+            </li>
+            <li>
+              <strong>Linux+ podcast &mdash; weekly private series, Mondays</strong>
+              <span class="detail">System Management block through November 30, 2026.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span></span></div>
+
+      <!-- ============ QUICK INDEX ============ -->
+      <section id="index" class="wrap">
+        <p class="sec-label">02 / QUICK INDEX</p>
+        <h2>Quick index</h2>
+        <div class="table-wrap">
+          <table class="index-table">
+            <thead>
+              <tr><th>Path</th><th>What&rsquo;s inside</th><th>For</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="https://github.com/Tometri/Dossier/tree/main/Documents/Certificates"><code>Documents/Certificates/</code></a></td>
+                <td>CompTIA Security+, ISC2 CC, AZ-900, Cato AI, Kaggle, USM &mdash; PDFs + domain breakdowns</td>
+                <td>Verify creds</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/Tometri/Dossier/tree/main/Documents/Resume/Archive"><code>Documents/Resume/Archive/</code></a></td>
+                <td><code>Tristen_McDuff_Resume_IT_2026*.docx</code> &mdash; base + enhanced, current + archived versions</td>
+                <td>Hiring</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/Tometri/Dossier/tree/main/Documents/AzureTemplates"><code>Documents/AzureTemplates/</code></a></td>
+                <td><code>SecureVM.json</code> + <code>AzureFirewalledVNet.zip</code> &mdash; VNet + Firewall + TrustedLaunch VM</td>
+                <td>Cloud / infra review</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/Tometri/Dossier/tree/main/Documents/Notes"><code>Documents/Notes/</code></a></td>
+                <td><code>AD_DS.md</code>, <code>CiscoNetworkingBasics.md</code>, <code>AWS_*.md</code>, <code>CIAT_Sec+</code>, <code>assembly.md</code>, <code>GitCommands.md</code> &mdash; condensed study notes</td>
+                <td>Reference</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/Tometri/Dossier/tree/main/CiscoPacketTracer"><code>CiscoPacketTracer/</code></a></td>
+                <td><code>.pka</code> activities &mdash; wireless router + simple network + quizzes</td>
+                <td>Networking labs</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/Tometri/Dossier/tree/main/Python"><code>Python/</code></a></td>
+                <td><code>Codedex</code> (50+ scripts) + <code>PythonCrashCourse</code> &mdash; code samples</td>
+                <td>Reference</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/Tometri/Dossier/tree/main/PowerShell"><code>PowerShell/</code></a></td>
+                <td><code>PortEnumeratorPS5.ps1</code>, <code>PortEnumeratorPS7.ps1</code> &mdash; port enumeration scripts</td>
+                <td>Reference</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/Tometri/Dossier/tree/main/ObsidianVault"><code>ObsidianVault/</code></a></td>
+                <td>Cross-device notes, incl. <code>ComputerForensics/</code></td>
+                <td>Reference</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/Tometri/Dossier/tree/main/ProfileREADMEs"><code>ProfileREADMEs/</code></a></td>
+                <td>Profile README drafts and archived live versions</td>
+                <td>Reference</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/Tometri/Dossier/tree/main/HTML"><code>HTML/</code></a></td>
+                <td><code>codedex/</code> &mdash; ~30 hand-built pages (<code>Elements</code> / <code>Forms</code> / <code>Structure</code>)</td>
+                <td>Frontend basics</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-foot">Every path above opens the folder in the repo. The full file tree is at <a href="https://github.com/Tometri/Dossier">github.com/Tometri/Dossier</a>.</p>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span></span></div>
+
+      <!-- ============ FEATURED ============ -->
+      <section id="featured" class="wrap">
+        <p class="sec-label">03 / START HERE</p>
+        <h2>Featured &mdash; start here</h2>
+        <div class="projects">
+          <div class="project">
+            <span class="rank pixel">01</span>
+            <a class="repo" href="https://github.com/Tometri/it_support_bot">it_support_bot &mdash; IT Support Chatbot (Python)</a>
+            <p>Scored retrieval over a curated knowledge base (password resets, VPN, error codes) with cited sources and a deterministic fallback; <code>http.server</code> UI + CLI. The most recruiter-relevant project in this dossier.</p>
+            <p class="detail">How it works: the knowledge base is chunked and scored against the question; the best-matching chunk grounds the answer with a cited source. If nothing scores high enough &mdash; or no LLM key is present &mdash; it falls back deterministically to a safe, scripted answer instead of guessing, with escalation paths for out-of-scope and sensitive requests. Entry points are the CLI and a lightweight <code>http.server</code> web UI on <code>127.0.0.1:8000</code>.</p>
+            <p class="links"><a href="https://github.com/Tometri/it_support_bot">View repo &#8594;</a> <a href="https://github.com/Tometri/Dossier/blob/main/it_support_bot.md">Architecture summary &#8594;</a></p>
+          </div>
+          <div class="project">
+            <span class="rank pixel">02</span>
+            <a class="repo" href="https://github.com/Tometri/Dossier/blob/main/Documents/AzureTemplates/SecureVM.json">Azure VNet + Firewall + SecureVM</a>
+            <p><code>Documents/AzureTemplates/SecureVM.json</code> &mdash; Debian 12-gen2, Premium LRS, Secure Boot + vTPM, SSH-key auth, boot diagnostics. Deployed in Azure; the template is archived here.</p>
+            <p class="links"><a href="https://github.com/Tometri/Dossier/blob/main/Documents/AzureTemplates/SecureVM.json">View template &#8594;</a></p>
+          </div>
+          <div class="project">
+            <span class="rank pixel">03</span>
+            <a class="repo" href="https://github.com/Tometri/Dossier/tree/main/CiscoPacketTracer/Activities">Packet Tracer &mdash; Wireless Router &amp; Client / Simple Network</a>
+            <p><code>CiscoPacketTracer/Activities/</code> &mdash; CCNA 1 &amp; 2 aligned.</p>
+            <p class="links"><a href="https://github.com/Tometri/Dossier/tree/main/CiscoPacketTracer/Activities">View activities &#8594;</a></p>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span></span></div>
+
+      <!-- ============ CREDENTIALS ============ -->
+      <section id="credentials" class="wrap">
+        <p class="sec-label">04 / CREDENTIALS</p>
+        <h2>Credentials at a glance</h2>
+        <div class="table-wrap">
+          <table class="cert-table">
+            <thead>
+              <tr><th>Credential</th><th>Earned</th><th>Valid thru</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>CompTIA Security+ (SY0-701)</td><td>Jun 22, 2026</td><td>Jun 22, 2029</td></tr>
+              <tr><td>ISC2 Certified in Cybersecurity (CC) &mdash; ACE 3cr</td><td>Jul 13, 2026</td><td>Jul 31, 2029</td></tr>
+              <tr><td>Microsoft AZ-900</td><td>Sep 20, 2025</td><td>&mdash;</td></tr>
+              <tr><td>AWS Educate: Intro to Generative AI</td><td>May 20, 2026</td><td>&mdash;</td></tr>
+              <tr><td>AI Literacy Professional (Pearson)</td><td>Feb 20, 2026</td><td>&mdash;</td></tr>
+              <tr><td>AI in Cybersecurity (Cato)</td><td>Aug 24, 2026</td><td>&mdash;</td></tr>
+              <tr><td>Cato SSE Expert Certification</td><td>Oct 31, 2026</td><td>&mdash;</td></tr>
+              <tr><td>MongoDB Basics for Students</td><td>Oct 31, 2026</td><td>&mdash;</td></tr>
+              <tr><td>SASE Business Impact and Strategy (Cato)</td><td>Oct 30, 2026</td><td>&mdash;</td></tr>
+              <tr><td>SASE Advanced Security (Cato)</td><td>Oct 29, 2026</td><td>&mdash;</td></tr>
+              <tr><td>SASE Deployment and Management (Cato)</td><td>Oct 29, 2026</td><td>&mdash;</td></tr>
+              <tr><td>SASE Expert Level 1 (Cato)</td><td>Oct 29, 2026</td><td>&mdash;</td></tr>
+              <tr><td>SASE Expert Level 2 (Cato)</td><td>Oct 29, 2026</td><td>&mdash;</td></tr>
+              <tr><td>Zero Trust Security Essentials (Cato)</td><td>Oct 28, 2026</td><td>&mdash;</td></tr>
+              <tr><td>Kaggle Python Coder</td><td>Dec 1, 2026</td><td>&mdash;</td></tr>
+              <tr><td>Kaggle Intro to Programming</td><td>Dec 4, 2026</td><td>&mdash;</td></tr>
+              <tr><td>USM Online Orientation &mdash; completed</td><td>Dec 4, 2026</td><td>&mdash;</td></tr>
+              <tr class="in-progress"><td>CompTIA Linux+ (XK0-006)</td><td>In queue &mdash; voucher secured</td><td>&mdash;</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-foot">Verify: <a href="https://credly.com/users/tristen-mcduff">credly.com/users/tristen-mcduff</a> &middot; Kaggle credentials live on <a href="https://www.kaggle.com/tristenmcduff">Kaggle</a> &middot; Full detail in the <a href="https://github.com/Tometri">@Tometri profile</a>.</p>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span></span></div>
+
+      <!-- ============ HOW TO USE ============ -->
+      <section id="howto" class="wrap">
+        <p class="sec-label">05 / HOW TO USE</p>
+        <h2>How to use</h2>
+        <div class="card">
+          <pre class="code-block"><code># clone
+git clone https://github.com/Tometri/Dossier.git
+cd Dossier
+
+# browse certs
+ls Documents/Certificates/CompTIA/
+ls Documents/Certificates/ISC2_CC/
+
+# run a Python sample
+python Python/Codedex/calculator.py</code></pre>
+          <p class="card-note">The Azure template is archived for reference &mdash; the Azure subscription closed in November 2026.</p>
+        </div>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span></span></div>
+
+      <!-- ============ NOTES ============ -->
+      <section id="notes" class="wrap">
+        <p class="sec-label">06 / NOTES</p>
+        <h2>Notes</h2>
+        <div class="card">
+          <ul class="facts">
+            <li>
+              <strong>Resume</strong>
+              <span class="detail">Canonical files are <code>Documents/Resume/Archive/Tristen_McDuff_Resume_IT_2026*.docx</code> &mdash; the enhanced build mirrors the profile.</span>
+            </li>
+            <li>
+              <strong>Certificates</strong>
+              <span class="detail">Original PDFs retained by issuer folder; filenames are issuer-original.</span>
+            </li>
+            <li>
+              <strong>Naming</strong>
+              <span class="detail"><code>Dossier</code> is the curated set. <a href="https://github.com/Tometri/ProjectPortfolio">ProjectPortfolio</a> and <a href="https://github.com/Tometri/A32Termux">A32Termux</a> remain as raw sources &mdash; this repo is the signal, not the noise.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p class="pixel">END OF FILE &mdash; DOSSIER</p>
+      <p>&copy; 2026 Tristen McDuff &middot; <a href="https://github.com/Tometri">github.com/Tometri</a> &middot; <a href="https://github.com/Tometri/Dossier">Source: Tometri/Dossier</a></p>
+    </footer>
+
+  </body>
+</html>

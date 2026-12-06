@@ -91,7 +91,7 @@ python Python/Codedex/calculator.py
 |------------|--------|------------|
 | CompTIA Security+ (SY0-701) | Jun 22, 2026 | Jun 22, 2029 |
 | ISC2 Certified in Cybersecurity (CC) — ACE 3cr | Jul 13, 2026 | Jul 31, 2029 |
-| Microsoft AZ-900 | 2026 | — |
+| Microsoft AZ-900 | Sep 20, 2025 | — |
 | AWS Educate: Intro to Generative AI | May 20, 2026 | — |
 | AI Literacy Professional (Pearson) | Feb 20, 2026 | — |
 | AI in Cybersecurity (Cato) | Aug 24, 2026 | — |
