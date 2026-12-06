@@ -21,4 +21,9 @@ Pandas is a primary tool used by data scientists for exploring and manipulating 
 import pandas as pd
 ```
 
-The most important part of the Pandas Library is the DataFrame. A DataFrame holds 
+The most important part of the Pandas Library is the DataFrame. A DataFrame holds data similiar to a table in a SQL databse. 
+
+```python
+#save a filepath containing data to a variable
+file_path = 'data.csv'
+```
