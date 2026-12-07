@@ -66,6 +66,9 @@ echo '/dev/nonexistent /mnt/bogus ext4 defaults 0 2' | sudo tee -a /etc/fstab
 
 Open the serial console from Kerberos in a separate session first — `console=ttyS0` in the kernel line (Week 2) is why this works:
 
+> [!note]
+> Open the serial console *before* rebooting. `console=ttyS0` in the kernel line is why `virsh console` works on srv1.
+
 ```shell
 sudo virsh console ubuntu-server
 ```
@@ -83,6 +86,9 @@ Then `sudo reboot` on srv1. The console showed:
 ```
 
 A bad fstab mount drops you to emergency.target instead of multi-user.target — the same chain from the Week 2 study, now seen live.
+
+> [!warning]
+> A bad fstab entry doesn't fail the boot outright — it drops you to emergency.target instead of multi-user.target, after the mount timeout.
 
 ### Recovery
 
@@ -115,6 +121,18 @@ cat /data/test.txt
 - `curl` → `<h1>Week 3 - srv1</h1>`
 - `/data` 9.8G (1.3M used, 9.3G avail, 1%)
 - `cat /data/test.txt` → "week2 test"
+
+```mermaid
+flowchart TD
+    A["Clean boot<br/>pyhttp running"] --> B["Add bogus fstab line<br/>/dev/nonexistent → /mnt/bogus"]
+    B --> C["Reboot"]
+    C --> D["Timeout waiting for<br/>dev-nonexistent.device"]
+    D --> E["Dependency failed<br/>local-fs.target"]
+    E --> F["emergency.target<br/>emergency shell"]
+    F --> G["mount -o remount,rw /<br/>delete bogus line from fstab"]
+    G --> H["Reboot"]
+    H --> I["Clean boot<br/>pyhttp running (PID 1138)"]
+```
 
 Full arc: service built and enabled, start-on-boot proven, boot deliberately broken, emergency-mode recovery via the serial console, clean boot with everything intact.
 
@@ -279,6 +297,9 @@ make
 - `./configure` → checked gcc, headers, threads, iconv, locale; build system `x86_64-pc-linux-gnu`; created `Makefile`, `config.h`, `po/Makefile`.
 - `make` → compiled the `lib/*.o` files, built `lib/libhello.a` with `ar` / `ranlib`, final link `gcc -g -O2 -o hello src/hello.o ./lib/libhello.a`.
 - `./src/hello` failed with "No such file or directory" — the built binary is `./hello` in the top level of hello-2.12, not in `src/`.
+
+> [!tip]
+> The built binary is `./hello` in the top level of the source tree, not `./src/hello` — `make` links it at the top level.
 
 Install, run, uninstall:
 

@@ -18,6 +18,9 @@ srv1 is the Ubuntu Server 26.04 VM (libvirt domain `ubuntu-server`, 192.168.122.
 
 Single 40G disk `vda` — vda1 1M, vda2 2G mounted at /boot, vda3 38G holding the system LVM `ubuntu-vg` / `ubuntu-lv` at 19G for `/` (5.7G used, 12G free). That system VG is separate from the lab VG and I didn't touch it.
 
+> [!note]
+> The system VG (`ubuntu-vg` / `ubuntu-lv`) is separate from the lab VG (`vgdata`). All LVM work stayed on the new disks vdb/vdc/vdd — the system volumes were never touched.
+
 ### Attach the disks
 
 From Kerberos, two 5G disks, attached live and persistent as vdb and vdc:
@@ -45,6 +48,14 @@ sudo mkdir -p /data
 - `vgcreate` pools them into the volume group `vgdata`.
 - `lvcreate -L 5g -n lvdata` carves a 5G logical volume out of the pool.
 - `mkfs.ext4` puts a filesystem on it.
+
+```mermaid
+flowchart TD
+    A["Physical disks<br/>vdb, vdc, vdd — 5G each"] --> B["vgdata<br/>volume group"]
+    B --> C["lvdata<br/>logical volume — 10G"]
+    C --> D["ext4 filesystem<br/>UUID 301cffe9-..."]
+    D --> E["/data<br/>mounted via fstab"]
+```
 
 Output: both PVs created, VG created, LV created, mke2fs 1.47.2. `blkid` gave the UUID:
 
@@ -79,6 +90,9 @@ sudo virsh attach-disk ubuntu-server /media/tometri/sdcard/VMs/srv1-disk4.qcow2 
 ```
 
 `lsblk` showed vdd at 5G. Then, one at a time — a multi-line paste only ran the first line, Termius drops multi-line pastes:
+
+> [!warning]
+> Termius drops multi-line pastes — only the first line runs. Paste LVM commands one at a time.
 
 ```shell
 sudo pvcreate /dev/vdd
@@ -134,6 +148,9 @@ modinfo cfg80211
 `lsmod` is dominated by netfilter/nftables — xt_connmark, xt_conntrack, xt_MASQUERADE, nft_compat, x_tables, nft_chain_nat, nf_nat, nf_conntrack, nf_tables, nfnetlink — firewall/NAT, which fits a VM on a NAT network.
 
 `dmesg` took four wrong tries first: `dmesg -20`, `dmesg --30`, `dmesg -30`, `dmesg 30` are all invalid usage — it's `dmesg | head -30`. And plain `dmesg | head -30` failed with "read kernel buffer failed: Operation not permitted" — dmesg_restrict means sudo is required. `sudo dmesg | head -30` showed Linux 7.0.0-44-generic, the same kernel command line, BIOS-e820 RAM map, SMBIOS 2.8, DMI "QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2", and "Hypervisor detected: KVM".
+
+> [!tip]
+> `dmesg` needs sudo — `dmesg_restrict` blocks plain reads. And `dmesg` takes no count argument; pipe to `head` instead (`sudo dmesg | head -30`).
 
 `modinfo APIC` → "Module APIC not found" — APIC is a built-in CPU feature, not a loadable `.ko` module; `lsmod` only lists loadable modules.
 
