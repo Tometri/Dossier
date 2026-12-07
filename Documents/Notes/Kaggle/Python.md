@@ -138,7 +138,11 @@ def plus_one(num1):
     Returns:
 
     int or float: The input number incremented by one.
-
+	
+	>>> plus_one(5)
+	
+	6
+	
     """
 
     return num1 + 1
@@ -155,6 +159,10 @@ help(plus_one)  # This will display the docstring for the plus_one function
 
 help(plus_one(5))  # This will display the docstring for the plus_one function and show the result of calling the function with 5 as an argument
 ```
+
+>[!NOTE]
+>Functions can be supplied as arguments to other functions
+
 
 # Booleans and Conditionals
 
