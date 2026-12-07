@@ -170,7 +170,7 @@ help(plus_one(5))  # This will display the docstring for the plus_one function 
 ```
 
 >[!NOTE]
->Functions can be supplied as arguments to other functions
+>Functions can be supplied as arguments to other functions, these are referred to as "higher order functions".
 
 
 # Booleans and Conditionals
