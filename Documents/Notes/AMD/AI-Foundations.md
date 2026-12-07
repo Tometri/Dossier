@@ -7,7 +7,7 @@ What happens when performing inference?
 1. Message added to conversation history
 2. Conversation send to the model
 3. [[AMD-ROCm|GPU]] processes billions of calculations in parallel
-4. Model generates response based on patterns learned in training
+4. Model generates response based on patterns learned in [[IntroToMachineLearning|training]]
 5. Response comes back
 
 This is how AI chatbots work.

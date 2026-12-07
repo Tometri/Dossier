@@ -71,7 +71,7 @@ Schemas: Are the rules governing how data is stored and organized in the databas
 
 ## Polymorphic Data
 
-Polymorphic data is data that can take on multiple types within the same structure.
+[[FoundationsOfMongoDB|Polymorphic data]] is data that can take on multiple types within the same structure.
 
 ## Flexible Schema
 

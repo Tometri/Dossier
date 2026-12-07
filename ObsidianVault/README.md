@@ -15,6 +15,7 @@ git add ObsidianVault
 git commit -m "notes: <what changed>"
 git push
 ```
+Related: [[GitCommands]] · [[BasicNavigationCommands]]
 
 ### Daily Notes
 Daily Notes: there is no Daily Notes folder in this repo yet — if the plugin is enabled, create one before relying on it.

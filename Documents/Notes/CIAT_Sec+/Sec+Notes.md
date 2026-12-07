@@ -271,7 +271,7 @@ Password vaulting means using a centralized, encrypted repository to store vario
 Permissions define the rights to perform actions on a system and are associated with files, directories, or processes.
 
 In windows, permissions are managed using security identifiers (SID) and ACLs
-In Linux, file permissions are represented symbolically or numerically. Linux has fewer permissions than windows.
+In Linux, [[Arch|file permissions]] are represented symbolically or numerically. Linux has fewer permissions than windows.
 
 Best practices for permissions include granting them to security groups rather than individual users and using central management for easier control.
 
@@ -1170,7 +1170,7 @@ Refers to removing restrictions imposed by the manufacturer or carrier.
 
 #### Authentication Protocols
 
-LDAP, Kerberos, and 802.1X are authentication methods tailored to various environments
+LDAP, [[AD_DS|Kerberos]], and 802.1X are authentication methods tailored to various environments
 
 Kerberos = AAA for MS AD; uses tickers to grant authentication
 
@@ -1300,7 +1300,7 @@ Effectively distributing and optimizing hardware and software components for dat
 
 ### Secure Access Service Edge (SASE)
 
-Secure access service edge is a cybersecurity and networking framework. It converges network security functions with WAN capabilities into a single cloud delivered service model
+[[NSE 1|Secure access service edge]] is a cybersecurity and networking framework. It converges network security functions with WAN capabilities into a single cloud delivered service model
 
 SASE delivers secure, optimized access to users regardless of location by combining network connectivity and security services from the cloud
 
@@ -1384,7 +1384,7 @@ Extended detection respon
 
 ### User Behavior Analysis
 
-User behavior analytics use machine learning algorithms to track, collect, and assess user behavior on a network.
+User behavior analytics use [[IntroToMachineLearning|machine learning]] algorithms to track, collect, and assess user behavior on a network.
 
 ### Secure Baselines
 
@@ -1600,7 +1600,7 @@ A multi-disciplinary approach to collecting, analyzing, and preserving data.
 
 Legal hold is the process of preserving electronic evidence related to a legal case or investigation. It prevents the alteration or deletion of a specific data
 
-Chain of Custody documents the path that evidence takes from acquisition to disposal.
+[[Lab 2-1|Chain of Custody]] documents the path that evidence takes from acquisition to disposal.
 
 ### Acquisition
 

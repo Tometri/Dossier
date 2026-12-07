@@ -250,6 +250,7 @@ sudo passwd --status root
 it should show something similar to "root L...".
 
 ## SSH Hardening
+Related: [[Sec+Notes]]
 
 The key setup from Nov 26 was backwards: I had generated the key pair on arch1
 itself (`id_ed25519_arch1`), and there was no `~/.ssh/authorized_keys` on the

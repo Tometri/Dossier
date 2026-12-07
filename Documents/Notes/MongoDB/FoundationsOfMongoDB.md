@@ -20,7 +20,7 @@ A document can represent an entire object or entity.
 
  All or nearly all information about an object or entity can be contained in a single document, and a group of documents is contained in a collection.
 
-This document model is unique because of its ability to handle polymorphic data and support flexible schemas.
+This document model is unique because of its ability to handle [[MongoDB-BasicsForStudents|polymorphic data]] and support flexible schemas.
 
 ## Polymorphic Data
 

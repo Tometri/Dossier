@@ -2,7 +2,7 @@
 
 ## Documents
 
-Documents are the smallest unit in MongoDB.
+[[MongoDB-BasicsForStudents|Documents]] are the smallest unit in MongoDB.
 
 They typically store information about an object and any of its related metadata.
 
