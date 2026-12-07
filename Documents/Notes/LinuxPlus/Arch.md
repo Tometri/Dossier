@@ -1,3 +1,10 @@
+---
+tags:
+  - linux-plus
+  - how-to
+course: CompTIA Linux+
+---
+
 # Introduction
 
 Along side my studying and primary labs, I'll be setting up a VM with vanilla Arch in order to gain a better understanding of linux itself. I'll be following the installation guide at archlinux.org.
@@ -24,8 +31,8 @@ It also shows: Disk /dev/loop0 1.02 GiB. *The installation page insists a result
 
 The partitions required for a chosen device are:
 
--- One partition for the root directory
--- For booting in UEFI mode: and EFI system partition
+- One partition for the root directory
+- For booting in UEFI mode: and EFI system partition
 
 It is suggested to use fdisk to modify the partition tables:
 
@@ -43,8 +50,8 @@ Mount Point | Partition | Type | Suggested Size
 ### BIOS with MBR
 Same as above, without boot.
 
--- [SWAP]
--- /
+- [SWAP]
+- /
 
 Using
 
@@ -251,6 +258,9 @@ it should show something similar to "root L...".
 
 ## SSH Hardening
 Related: [[Sec+Notes]]
+> [!warning]
+> "Kerberos" here is the lab host (the Surface Pro running Debian), not the Kerberos authentication protocol used by Active Directory.
+
 
 The key setup from Nov 26 was backwards: I had generated the key pair on arch1
 itself (`id_ed25519_arch1`), and there was no `~/.ssh/authorized_keys` on the
@@ -314,6 +324,9 @@ is off by design, and root is locked.
 ## Firewall (nftables)
 
 I used nftables over UFW, following the Arch Wiki path. Two things matter here.
+> [!warning]
+> Never run `flush ruleset` on a Tailscale host — it wipes Tailscale's live tables. Use `destroy table inet filter` instead.
+
 First, Tailscale owns the live `ip`/`ip6` filter, nat and mangle tables, so I
 never use `flush ruleset` — it would wipe Tailscale. The hand-written
 `/etc/nftables.conf` is the source of truth, with `destroy table inet filter`
@@ -549,3 +562,9 @@ Plymouth changes, so check `virsh snapshot-list arch` before the next
 boot-layer change. That closed the customization pass on Nov 29, 2026.
 
 Related: [[WeekOne]]
+
+## Related notes
+
+```query
+tag:#linux-plus
+```

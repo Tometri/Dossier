@@ -1,3 +1,11 @@
+---
+tags:
+  - kaggle
+  - ai-ml
+  - concept
+course: Kaggle
+---
+
 # How Models Work
 
 [[AI-Foundations|Machine learning]] uses patterns to make predictions. A simple model is a decision tree.  Capturing patterns from data is called fitting or training the model. The data used to fit/train the model is training data. After a model has been fitted/trained it can be given more data to make predictions. 

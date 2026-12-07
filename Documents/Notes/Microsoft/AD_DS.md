@@ -1,3 +1,9 @@
+---
+tags:
+  - microsoft
+  - concept
+---
+
 # Active Directory Domain Services (AD DS)
 
 AD DS and related services form the foundation for enterprise networks that run Windows OS. The AD DS database is the central store for all of the domain objects, such as user accounts, computer accounts, and groups. AD DS provides a searchable, heirarchical directory and a method for applying configuration and security settings for objects in an enterprise.

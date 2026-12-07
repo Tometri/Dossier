@@ -1,3 +1,10 @@
+---
+tags:
+  - microsoft
+  - powershell
+  - concept
+---
+
 # PowerShell
 
 Start from [[BasicNavigationCommands|cli]] with pwsh.exe
@@ -27,6 +34,9 @@ The ISE is a Windows Presentation Foundation (WPF) app that provides rich editin
 ## ExecutionPolicy
 
 The execution policy in PS minimizes the possibility of a user unintentionally running PS scripts. To identify the effective execution policy run:
+> [!note]
+> ExecutionPolicy is a guard against accidentally running scripts, not a security boundary — it can be bypassed with `-ExecutionPolicy Bypass`.
+
 
 ``` PowerShell
 Get-ExecutionPolicy

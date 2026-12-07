@@ -1,3 +1,10 @@
+---
+tags:
+  - mongodb
+  - concept
+course: MongoDB
+---
+
 # Foundations
 
 ## Distributed Databases

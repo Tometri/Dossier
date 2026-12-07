@@ -1,3 +1,12 @@
+---
+tags:
+  - fortinet
+  - concept
+course: Fortinet NSE 1
+aliases:
+  - Fortinet NSE 1
+status: in-progress
+---
 
 # Cybersecurity and Cloud Fundamentals 1.0
 Related: [[Sec+Notes]]

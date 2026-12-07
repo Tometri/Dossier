@@ -1,3 +1,12 @@
+---
+tags:
+  - kaggle
+  - python
+  - concept
+course: Kaggle
+status: complete
+---
+
 # Welcome to Python
 
 Python was used in the [[IntroToProgramming]], and will be used in [[IntroToMachineLearning]].

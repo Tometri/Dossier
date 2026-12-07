@@ -15,6 +15,8 @@ git add ObsidianVault
 git commit -m "notes: <what changed>"
 git push
 ```
+Templates live in `Documents/Templates/` — point the core Templates plugin at that folder (Settings → Core plugins → Templates → Template folder location).
+
 Related: [[GitCommands]] · [[BasicNavigationCommands]]
 
 ### Daily Notes

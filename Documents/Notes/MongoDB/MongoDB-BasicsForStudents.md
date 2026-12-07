@@ -1,3 +1,11 @@
+---
+tags:
+  - mongodb
+  - concept
+course: MongoDB
+status: complete
+---
+
 # MongoDB Basics for Students
 
 ## DataBase Fundamentals

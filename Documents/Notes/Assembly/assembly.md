@@ -1,3 +1,9 @@
+---
+tags:
+  - assembly
+  - concept
+---
+
 # Assembly
 ## Modern Assembly Applications
 Assembly is a low level programming language used to translate instructions from a higher level language (such as [[IntroToProgramming|python]]) directly to binary. 
@@ -15,6 +21,14 @@ In general there are four steps known as the compilation process which compose t
 - Compiling: The process of taking the expanded file from the preprocessor and translating the program into an optimized assembly language.
 - Assembling: The process of taking an assembly language program and using an assembler to generate machine code.
 - Linking: The process of filling in function calls, including additional objects, libraries, and source code from other locations into the main source code.
+
+```mermaid
+flowchart LR
+    A[Pre-processing] --> B[Compiling]
+    B --> C[Assembling]
+    C --> D[Linking]
+```
+
 
 CodeAcademy: "While the compilation process is tailored to each language and architecture, the overall procedure is fairly standard. It is in the compiling and assembling stages where Assembly is generated and used to create machine code."
 

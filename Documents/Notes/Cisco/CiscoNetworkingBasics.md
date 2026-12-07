@@ -1,3 +1,10 @@
+---
+tags:
+  - cisco
+  - networking
+  - concept
+---
+
 # Networking
 
 ## Network Types

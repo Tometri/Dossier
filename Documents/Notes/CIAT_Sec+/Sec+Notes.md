@@ -1,3 +1,15 @@
+---
+tags:
+  - secplus
+  - exam
+  - reference
+course: CompTIA Security+ (SY0-701)
+aliases:
+  - CompTIA Security+ notes
+  - SY0-701 notes
+status: reference
+---
+
 # SY0-701 CompTIA Security+
 
 ## Block 1: Fundamentals and CIA
@@ -340,6 +352,9 @@ Similar to salting, but added to the end rather than the beginning of a password
 ##### Hashing vs Encryption
 
 Hashing promotes integrity, Encryption promotes authentication.
+> [!note]
+> Exam trap: hashing is one-way — you can't recover the original data from a hash. Encryption is reversible with the key.
+
 
 ### Digital Signatures
 
@@ -462,6 +477,9 @@ System remains available if a portion fails
 #### Fail-closed configuration
 
 Entire system becomes inaccessible if a portion fails
+> [!note]
+> Fail-open favors availability (the system stays up); fail-closed favors security (everything stops).
+
 
 ### Device Attribute
 
@@ -1172,7 +1190,7 @@ Refers to removing restrictions imposed by the manufacturer or carrier.
 
 LDAP, [[AD_DS|Kerberos]], and 802.1X are authentication methods tailored to various environments
 
-Kerberos = AAA for MS AD; uses tickers to grant authentication
+Kerberos = AAA for MS AD; uses tickets to grant authentication
 
 ## Day Two Summary
 
@@ -1828,3 +1846,9 @@ Government Entities
 ## Block 3:
 
 ## Block 4:
+
+## Related notes
+
+```query
+tag:#secplus
+```

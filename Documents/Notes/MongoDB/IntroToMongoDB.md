@@ -1,3 +1,10 @@
+---
+tags:
+  - mongodb
+  - concept
+course: MongoDB
+---
+
 # The IDE
 
 In the intro course labs will be done in an IDE provided by MongoDB
@@ -33,9 +40,9 @@ Atlas has built in data visualization with a tool called Atlas Charts.
 
 Atlas also supports a wide range of workflow integrations:
 
--- Kubernetes Operator
--- AWS CloudFormation
--- Terraform
+- Kubernetes Operator
+- AWS CloudFormation
+- Terraform
 
 Atlas Data Federation is a data integration tool that allows a user to qeury, transform, aggregate, and write data across various sources inside and outside of MongoDB Atlas.
 

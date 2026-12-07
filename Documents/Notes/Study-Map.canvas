@@ -1,0 +1,125 @@
+{
+  "nodes": [
+    {
+      "id": "secplus",
+      "type": "file",
+      "file": "Documents/Notes/CIAT_Sec+/Sec+Notes.md",
+      "x": 400,
+      "y": 200,
+      "width": 250,
+      "height": 60
+    },
+    {
+      "id": "nse1",
+      "type": "file",
+      "file": "Documents/Notes/Fortinet/NSE 1.md",
+      "x": 100,
+      "y": 100,
+      "width": 250,
+      "height": 60
+    },
+    {
+      "id": "arch",
+      "type": "file",
+      "file": "Documents/Notes/LinuxPlus/Arch.md",
+      "x": 700,
+      "y": 100,
+      "width": 250,
+      "height": 60
+    },
+    {
+      "id": "weekone",
+      "type": "file",
+      "file": "Documents/Notes/LinuxPlus/WeekOne.md",
+      "x": 700,
+      "y": 300,
+      "width": 250,
+      "height": 60
+    },
+    {
+      "id": "ml",
+      "type": "file",
+      "file": "Documents/Notes/Kaggle/IntroToMachineLearning.md",
+      "x": 100,
+      "y": 300,
+      "width": 250,
+      "height": 60
+    },
+    {
+      "id": "aif",
+      "type": "file",
+      "file": "Documents/Notes/AMD/AI-Foundations.md",
+      "x": 100,
+      "y": 450,
+      "width": 250,
+      "height": 60
+    },
+    {
+      "id": "mongo",
+      "type": "file",
+      "file": "Documents/Notes/MongoDB/MongoDB-BasicsForStudents.md",
+      "x": 400,
+      "y": 450,
+      "width": 250,
+      "height": 60
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "fromNode": "nse1",
+      "fromSide": "right",
+      "toNode": "secplus",
+      "toSide": "left"
+    },
+    {
+      "id": "e2",
+      "fromNode": "secplus",
+      "fromSide": "left",
+      "toNode": "nse1",
+      "toSide": "right"
+    },
+    {
+      "id": "e3",
+      "fromNode": "secplus",
+      "fromSide": "bottom",
+      "toNode": "ml",
+      "toSide": "top"
+    },
+    {
+      "id": "e4",
+      "fromNode": "ml",
+      "fromSide": "bottom",
+      "toNode": "aif",
+      "toSide": "top"
+    },
+    {
+      "id": "e5",
+      "fromNode": "aif",
+      "fromSide": "top",
+      "toNode": "ml",
+      "toSide": "bottom"
+    },
+    {
+      "id": "e6",
+      "fromNode": "arch",
+      "fromSide": "left",
+      "toNode": "secplus",
+      "toSide": "right"
+    },
+    {
+      "id": "e7",
+      "fromNode": "secplus",
+      "fromSide": "right",
+      "toNode": "arch",
+      "toSide": "left"
+    },
+    {
+      "id": "e8",
+      "fromNode": "weekone",
+      "fromSide": "top",
+      "toNode": "arch",
+      "toSide": "bottom"
+    }
+  ]
+}

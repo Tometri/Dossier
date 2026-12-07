@@ -1,3 +1,11 @@
+---
+tags:
+  - cloud
+  - networking
+  - concept
+course: AWS Cloud Practitioner
+---
+
 0+c# AWS Networking Basics
 
 ## Open Systems Interconnection (OSI) Model

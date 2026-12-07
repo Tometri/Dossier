@@ -1,3 +1,10 @@
+---
+tags:
+  - cloud
+  - concept
+course: Google Cloud Cybersecurity
+---
+
 # Google Cloud Cyber Security
 
 ## Security Controls
@@ -87,6 +94,18 @@ In this phase, the application goes live. Automations push the software into pro
 #### Operate
 
 After the software is deployed, the operate phase monitors the deployment for any event or alert relating to functionality and vulnerabilities that need patching. A continous feedback loop of the software's performance keeps operations, development, and security teams up to date and consistent.
+
+```mermaid
+flowchart LR
+    A[Plan] --> B[Code]
+    B --> C[Build]
+    C --> D[Test]
+    D --> E[Release]
+    E --> F[Deploy]
+    F --> G[Operate]
+    G -. feedback .-> A
+```
+
 
 ## Software Pipelines and Google's Cloud Build
 

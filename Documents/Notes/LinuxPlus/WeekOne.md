@@ -1,3 +1,10 @@
+---
+tags:
+  - linux-plus
+  - lab
+course: CompTIA Linux+
+---
+
 # Intro
 
 I'll be taking notes on my studying and labs in preparation for the CompTIA Linux+ Certification
@@ -6,9 +13,9 @@ I'll be taking notes on my studying and labs in preparation for the CompTIA Linu
 
 I'll be using KVM/labvirt to run my virtual machines. The machines I've currently set up are:
 
--- srv1: ubuntu 26 server
--- rocky1: rocky10
--- desk1: ubuntu 26 desktop
+- srv1: ubuntu 26 server
+- rocky1: rocky10
+- desk1: ubuntu 26 desktop
 
 As this week focuses on installation and orientation the focus is on installing the virtual machines and ensuring they function.
 
@@ -54,6 +61,9 @@ sudo virsh net-update default add ip-dhcp-host "<host mac='52:54:00:d9:45:07' na
 sudo virsh net-update default add ip-dhcp-host "<host mac='52:54:00:c3:74:51' name='desk1' ip='192.168.122.21'/>" --live --config
 
 This is to add reservations to the live network and save them, and so that they survive a reboot of the host.
+> [!tip]
+> `--live --config` applies the reservation immediately and saves it, so it survives a host reboot.
+
 
 Terminal output for all three says: updated network default persistent config and live state. The reservations are saved and active.
 
@@ -65,9 +75,9 @@ ip -brief addr
 
 The addresses show as:
 
--- srv1: 192.168.122.11
--- desk1: 192.168.122.21
--- rocky1: 192.168.122.31
+- srv1: 192.168.122.11
+- desk1: 192.168.122.21
+- rocky1: 192.168.122.31
 
 using:
 ```shell

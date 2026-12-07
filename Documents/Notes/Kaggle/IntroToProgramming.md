@@ -1,3 +1,12 @@
+---
+tags:
+  - kaggle
+  - python
+  - concept
+course: Kaggle
+status: complete
+---
+
 # Intro to Programming
 
 Python is a popular programming language for data science. Programming is writing (programming) instructions (code) to have a computer perform a certain task.

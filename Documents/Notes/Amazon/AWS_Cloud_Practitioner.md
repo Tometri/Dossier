@@ -1,3 +1,10 @@
+---
+tags:
+  - cloud
+  - concept
+course: AWS Cloud Practitioner
+---
+
 # Cloud Computing
 
 ## Cloud Deployment Types

@@ -1,3 +1,9 @@
+---
+tags:
+  - cli
+  - command
+---
+
 echo output-here = print what has been typed "output-here".
 pwd = print the current working directory.
 cat file-name.extension = Print file contents.

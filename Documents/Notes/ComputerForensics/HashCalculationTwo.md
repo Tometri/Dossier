@@ -1,3 +1,9 @@
+---
+tags:
+  - forensics
+  - lab
+---
+
 	Ten Identical Images with all hashes differing other than two of them. Searching through MD5 [[Sec+Notes|hashes]].
 1-34703f6845b066613adcc96d41bcc322
 2-9606922eba09c05e6d563168389d28af
