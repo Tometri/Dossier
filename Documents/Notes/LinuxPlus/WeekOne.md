@@ -3,6 +3,7 @@ tags:
   - linux-plus
   - lab
 course: CompTIA Linux+
+status: complete
 ---
 
 # Intro
@@ -93,4 +94,105 @@ Each device was added to my tailscale mesh successfully. I successfully accessed
 
 Each device was snapshotted for week1. Clean installs, interVM network+tailscale mesh functions, ip reservations. A network diagram will be created in cisco packet tracer and included in this directory.
 
-Related: [[CiscoNetworkingBasics]], [[Arch]]
+## Study — FHS, file operations, and getting help
+
+Done Dec 9, 2026 on srv1 — catch-up, the lab was done in Week 1 and the study landed with the Week 4 session.
+
+### FHS tour
+
+```shell
+pwd
+ls -la ~
+ls -ld /etc /var /home /usr /boot /srv /tmp /opt
+cat /etc/os-release
+```
+
+- `pwd` → `/home/srv1` — my home, where `~` points.
+- `ls -la ~` — `.bash_history`, `.bashrc`, `.cache`, `.config`, `.lesshst`, `.profile`, `.ssh`, `.wget-hsts`, and `pkg-test` (Week 3's build dir, still there).
+- `/etc` — 109 entries, system config. That's where `fstab`, `sshd_config`, and the pyhttp unit live.
+- `/var` — variable data, logs in `/var/log` (Week 4 territory).
+- `/boot` — kernels and GRUB, the 7.0.0-43/44 files from Week 2.
+- `/usr` — programs and libraries, `/usr/bin/hello` went there in Week 3.
+- `/srv` — service data, my `/srv/www` from the pyhttp lab.
+- `/tmp` — `drwxrwxrwt`, the sticky bit: anyone can write, only the owner can delete.
+
+```
+drwxr-xr-x   4 root root 4096 Dec  9 20:34 /boot
+drwxr-xr-x 109 root root 4096 Dec  9 20:33 /etc
+drwxr-xr-x   3 root root 4096 Nov  8 18:28 /home
+drwxr-xr-x   2 root root 4096 Aug 26 04:45 /opt
+drwxr-xr-x   3 root root 4096 Nov 26 15:40 /srv
+drwxrwxrwt  13 root root  260 Dec  9 21:06 /tmp
+drwxr-xr-x  12 root root 4096 Aug 26 04:45 /usr
+drwxr-xr-x  13 root root 4096 Nov  8 19:24 /var
+```
+
+`/etc/os-release`:
+
+```
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+```
+
+### File operations
+
+```shell
+mkdir -p ~/week1-test/subdir
+echo "week1 test" > ~/week1-test/file1.txt
+cp ~/week1-test/file1.txt ~/week1-test/subdir/file2.txt
+ls -R ~/week1-test
+mv ~/week1-test/subdir/file2.txt ~/week1-test/renamed.txt
+cat ~/week1-test/renamed.txt
+```
+
+`ls -R` showed `file1.txt` + `subdir/file2.txt`; after the `mv`, `cat renamed.txt` gave `week1 test`.
+
+### Getting help
+
+```shell
+ls --help | head -20
+whatis ls
+type ls
+which ls
+man -w ls
+```
+
+`ls --help` (first 20 lines):
+
+```
+List directory contents.
+Ignore files and directories starting with a '.' by default
+
+Usage: ls [OPTION]... [FILE]...
+
+Options:
+      --help
+          Print help information.
+      --format <format>
+          Set the display format.
+  -C
+          Display the files in columns.
+  -l, --long
+          Display detailed information.
+  -x
+          List entries in rows instead of in columns.
+  -T, --tabsize <COLS>
+          Assume tab stops at each COLS instead of 8 [env: TABSIZE=]
+  -m
+          List entries separated by commas.
+```
+
+- `whatis ls` → `ls (1) - List directory contents. Ignore files and directories starting wit...` (cut off in the terminal).
+- `type ls` → `ls is aliased to 'ls --color=auto'`.
+- `which ls` → `/usr/bin/ls`.
+- `man -w ls` → `/usr/share/man/man1/rust-ls.1.gz`.
+
+> [!note]
+> `man -w ls` returned `rust-ls.1.gz` — Ubuntu 26.04 ships the Rust coreutils, so `ls` is the Rust version. Same command, same flags as the GNU one.
+
+Related: [[CiscoNetworkingBasics]], [[Arch]], [[WeekTwo]]
