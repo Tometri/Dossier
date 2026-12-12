@@ -175,10 +175,124 @@ help(plus_one(5))  # This will display the docstring for the plus_one function 
 
 # Booleans and Conditionals
 
+## Booleans
+
+One type of variable is a "bool", with inly two possible values: true or false.
+
+Boolean values often come from boolean operators.
+
+### Boolean Operators
+
+| Operation | Description                  |
+| --------- | ---------------------------- |
+| a == b    | a equal to b                 |
+| a < b     | a less than b                |
+| a <= b    | a less than or equal to b    |
+| a > b     | a greater than b             |
+| a >= b    | a greater than or equal to b |
+| a != b    | a not equal to b             |
+
+>[!NOTE]
+>Boolean values can be combined with "and", "or", "not".
+>Example: 
+>```python
+>def discount(age,member):
+>	return member or age >= 65
+>```
+>There is an order of operations with these, "and" is evaluated before "or". Being so, using parentheses can help when combining multiple pieces of code to be compared.
+
+## Conditionals
+
+Conditionals use the keywords:
+
+- if
+- elif
+- else
+
+### Boolean Conversion
+
+Python can convert things into booleans with:
+
+```python
+bool()
+```
+
 # Lists
 
+Lists represent ordered sequences of values.
+
+```python
+items = ["gun","armor","ammo","honda civic"]
+#lists can all be nested
+numbers = [
+	[1,2,3],
+	['one','two','three'],
+	[1,'two',3],
+]
+```
+
+## Indexing
+
+Indexing in python is zero-based.
+```python
+#indexing the first item
+items[0]
+#indexing the last item
+items[-1]
+```
+
+## Slicing
+
+Lists can also be sliced to pull a portion:
+```python
+items[0:3]
+```
+This indexes the list from 0, the first item, up to but not including index item 3.
+
+The starting and ending indices are optional, leaving the first empty (items[:3]) assumes 0 as the start. The inverse, (items[2:]) starts at the third item and assumes the length of the list.
+
+## List Mutations
+
+An item in a list can be mutated such as this:
+```python
+items[0]="Taurus G2C"
+```
+This assigns a new item to the index at 0 (originally "gun" from the above list).
+
+## List Functions
+
+| Function        | Description                                               |
+| --------------- | --------------------------------------------------------- |
+| len()           | length of a list                                          |
+| sorted()        | returns sorted version of a list                          |
+| sum()           | sums the list                                             |
+| min() and max() | apply to lists as they do above with integers,floats,etc. |
+## List Methods
+
+Practically everything in python is an object, and some objects carry additional things. This can be accessed with 'dot' syntax. A function attached to an object is called a method, and non-functional things are called attributes.
+
+```python
+#.append adds an item to the end of a list
+list.append()
+#example
+items.append("One shot of vodka")
+#.pop removes and returns the last element of a list
+items,pop()
+#search a list with .index
+items.index('armor')
+#alternatively
+'armor' in items
+```
+
+## Tuples
+
+Tuples are similar to lists but differ in that:
+
+- They use parentheses rather than brackets
+- They cannot be modified and are immutable
 # Loops and List Comprehension
 
+Loops repeatedly execute code. 
 # Strings and Dictionaries
 
 # Working with External Libraries
