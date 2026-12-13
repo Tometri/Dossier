@@ -293,7 +293,148 @@ Tuples are similar to lists but differ in that:
 # Loops and List Comprehension
 
 Loops repeatedly execute code. 
+
+## For Loops
+
+A for loop specifies a variable name to use and the set of values to loop, using the word 'in' to link them together. 
+
+```python
+foods = ['cheese','pizza','burgers']
+for food in foods:
+	print(food)
+```
+## Range
+
+The function "range()" returns a sequence of numbers.
+
+```python
+for num in range(5):
+	print("This number is= ", num)
+```
+
+## While Loops
+
+While loops iterate until a condition is met.
+
+```python
+num = 0
+while num < 10:
+	print(num)
+	num += 1
+```
+
+## List Comprehensions
+
+
 # Strings and Dictionaries
 
+## Strings
+
+### String Syntax
+
+Strings are defined with single or double quotes.  Stings with a single quote within are easy to make with double quotes, and strings that have double quotes within are easy to make with single quotes.  An escape character can also be used to help.
+
+```python
+print("Tree's House")
+print('Tree said "Hello" ')
+print('Tree\'s House')
+```
+
+| Syntax | Display | Example               | Printed        |
+| ------ | ------- | --------------------- | -------------- |
+| \ '    | '       | 'what\ 's'            | what's         |
+| \ "    | "       | "he said \ "woah\ " " | he said "woah" |
+| \ \    | \       | "mountain:  /\ \ "    | mountain: /\   |
+| \n     |         | "1\ n2 3"             | 1<br>2 3       |
+
+Triple quotes allow newlines by simply pressing "enter" inside the string:
+
+```python
+triplequotes="""hello
+world"""
+```
+
+### Strings are Sequences
+
+Anything that can be done to a list can be done to a string (indexing, slicing,etc), however they are immutable.
+
+### String Methods
+
+- .upper() = all caps
+- .lower() = all lower
+- .index('arg')= first index of a substring
+- .startswith()
+- .endswith()
+- .split() = turns string into a list of smaller strings
+- .join() = joins a list of strings into one long string, using the string it was called on as a separator
+-  .format() = used where python values we want to insert are represented with {} placeholders. 
+- ```python
+pluto_mass = 1.303 * 10**22
+earth_mass = 5.9722 * 10**24
+population = 52910390
+#         2 decimal points   3 decimal points, format as percent     separate with commas
+"{} weighs about {:.2} kilograms ({:.3%} of Earth's mass). It is home to {:,} Plutonians.".format(
+    planet, pluto_mass, pluto_mass / earth_mass, population,
+)
+
+# Referring to format() arguments by index, starting from 0
+s = """Pluto's a {0}.
+No, it's a {1}.
+{0}!
+{1}!""".format('planet', 'dwarf planet')
+print(s)
+  ```  
+
+## Dictionaries
+
+Data structures for mapping keys to values.
+
+```python
+numbers = {'one':1, 'two':2, 'three':3}
+
+#values are accessed similar to indexing
+numbers['one']
+#adding a key value pair
+numbers['eleven'] = 11
+#changing the value with an existing key
+numbers['one'] = 'Pluto'
+```
+
+### Dictionary Comprehensions
+
+Dictionary comprehensions work with syntax similar to list comprehensions.
+
+### Dictionary Methods
+
+- .keys() = access all keys
+- .values() = access all values
+- .items() = iterates over keys and values simultaneously (an item in python is a key-value pair)
 # Working with External Libraries
 
+Libraries not included in the standar python library can be imported. Imports can be given an alias with the word 'as'. 
+
+```python
+import pandas as pd
+```
+
+import brings in the module pandas, as gives it the alias pd. All variables in a module can be accessed via dot prefixes OR with * .
+
+```python
+from math import *
+```
+
+>[!NOTE]
+>Star imports can lead to issues when importing from multiple modules with two functions of the same name that have differing syntax. The last modules imported overwrites those above it.
+
+
+## Submodules
+
+Modules contain variables which can refer to functions or values, but they can also have variables referring to other modules.
+
+## Understanding objects
+
+- type() = what is this thing
+- dir() = what can be done with it
+- help() 
+
+## Operator Overloading
