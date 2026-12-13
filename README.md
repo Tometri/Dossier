@@ -101,7 +101,7 @@ python Python/Codedex/calculator.py
 | SASE Advanced Security / Deployment and Management (Cato) | Oct 29, 2026 | — |
 | SASE Expert Level 1 / Level 2 (Cato) | Oct 29, 2026 | — |
 | Zero Trust Security Essentials (Cato) | Oct 28, 2026 | — |
-| Kaggle Python Coder | Dec 1, 2026 | — |
+| Kaggle Python | Dec 12, 2026 | — |
 | Kaggle Intro to Programming | Dec 4, 2026 | — |
 | USM Online Orientation — completed | Dec 4, 2026 | — |
 | CompTIA Linux+ | In queue — voucher secured | — |
