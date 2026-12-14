@@ -1,4 +1,18 @@
-# Introduction
+---
+tags:
+  - codecrafters
+  - python
+  - ai-ml
+  - lab
+course: CodeCrafters
+status: in-progress
+---
+
+# Build Your Own Claude Code (CodeCrafters)
+
+Build 14 in the free-certifications course. Python track; builds on [[Python]].
+
+## Introduction
 
 Claude Code is an AI coding assistant in the terminal which runs on Large Language Models(LLMs) that understands coding and programming tasks. This project aims to teach users how they can build their own version capable of editing files, running commands, and iterating until a task is completed. In addition, LLM APIs, tool calling, agent loops, and multi-tool integration into an AI assistant will be learned.
 
@@ -30,7 +44,7 @@ Users learn:
 
 ```python
 #Cloning the repo
-git clone https://git.codecrafters.io/b2fbacc0a37be913 codecrafters-claude-code-python
+git clone <your-codecrafters-repo-url> codecrafters-claude-code-python
 cd codecrafters-claude-code-python
 #Testing the CLI connection
 curl -fsSL https://codecrafters.io/install.sh | bash 
@@ -50,7 +64,7 @@ When CodeCrafters runs tests, it sets three environment variables for the progra
 - OPENROUTER_BASE_URL: The URL to send the request to
 - OPENROUTER_MODEL: The model to request (anthropic/claude-haiku-4.5)
 
->[!NOTE]
+> [!note]
 >The starter code already reads all three, so you don't need your own API key to pass any stage. The tests don't set any other API key (like `OPENAI_API_KEY`), and they only accept Claude Haiku models.
 
 ### Running Locally

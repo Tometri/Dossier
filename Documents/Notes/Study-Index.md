@@ -11,11 +11,12 @@ tags:
 - [[NSE 1]] — Fortinet NSE 1, in progress
 - [[Arch]] — Linux+ daily-driver build and hardening
 - [[WeekOne]] — Linux+ week 1 lab notes
+- [[BuildYourOwnClaudeCode]] — CodeCrafters agent build (Build 14), in progress
 - [[Sec+-Flashcards]] — Security+ flashcards (needs the Spaced Repetition plugin)
 
 ## Tags
 
-Course/topic tags: `#ai-ml` `#assembly` `#cli` `#cloud` `#cisco` `#fortinet` `#git` `#kaggle` `#linux-plus` `#markdown` `#microsoft` `#mongodb` `#networking` `#powershell` `#python` `#secplus`
+Course/topic tags: `#ai-ml` `#assembly` `#cli` `#codecrafters` `#cloud` `#cisco` `#fortinet` `#git` `#kaggle` `#linux-plus` `#markdown` `#microsoft` `#mongodb` `#networking` `#powershell` `#python` `#secplus`
 Type tags: `#concept` `#how-to` `#lab` `#command` `#exam` `#reference`
 Other: `#flashcard` (spaced-repetition cards), `#study-log` (daily study logs, from the template)
 
