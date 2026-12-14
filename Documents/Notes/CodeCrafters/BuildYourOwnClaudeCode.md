@@ -327,7 +327,7 @@ Write code to pass this stage
 
 Head over to your editor / IDE and implement your solution.
 
-If you want a quick look at what functions to use or how to structure your code, we recommend looking at [Code Examples](https://app.codecrafters.io/courses/claude-code/stages/md6/code-examples?repo=ba544092-1ff9-4e93-ab63-7e85bbc2e99a).
+If you want a quick look at what functions to use or how to structure your code, we recommend looking at [Code Examples](https://app.codecrafters.io/courses/claude-code/stages/md6/code-examples?repo=<your-repo-id>).
 
 2
 
