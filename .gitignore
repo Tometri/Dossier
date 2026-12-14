@@ -24,3 +24,6 @@ venv/
 # Logs and caches
 *.log
 /.obsidian
+
+# Nested clones (own repos, never commit as submodule)
+codecrafters-claude-code-python/
