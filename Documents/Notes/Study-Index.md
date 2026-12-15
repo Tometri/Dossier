@@ -11,7 +11,8 @@ tags:
 - [[NSE 1]] — Fortinet NSE 1, in progress
 - [[Arch]] — Linux+ daily-driver build and hardening
 - [[WeekOne]] — Linux+ week 1 lab notes
-- [[BuildYourOwnClaudeCode]] — CodeCrafters agent build (Build 14), in progress
+- [[BuildYourOwnClaudeCode]] — CodeCrafters agent build (Build 14), complete Dec 14, 2026
+- [[Ursidae]] — Eidolon's Reverie AI harness, Tier 1-2 complete Dec 14, 2026
 - [[Sec+-Flashcards]] — Security+ flashcards (needs the Spaced Repetition plugin)
 
 ## Tags
